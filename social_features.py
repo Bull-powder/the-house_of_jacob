@@ -80,7 +80,7 @@ def register_social_features(app, get_db, login_required, save_upload, media_url
 
     @app.context_processor
     def _social_template_context():
-        data = {"stories": [], "follower_count": 0, "following_count": 0}
+        data = {"stories": [], "follower_count": 0, "following_count": 0, "likes_count": 0}
         uid = session.get("user_id")
         if not uid:
             return data
@@ -97,6 +97,8 @@ def register_social_features(app, get_db, login_required, save_upload, media_url
                 data["follower_count"] = row["n"]
                 row = db.execute("SELECT COUNT(*) AS n FROM follows WHERE follower_id=?", (uid,)).fetchone()
                 data["following_count"] = row["n"]
+                row = db.execute("""SELECT COUNT(*) AS n FROM reactions r JOIN posts p ON p.id=r.post_id WHERE p.user_id=? AND r.reaction='like'""", (uid,)).fetchone()
+                data["likes_count"] = row["n"]
         except Exception:
             app.logger.exception("Could not load social feed context")
         return data
