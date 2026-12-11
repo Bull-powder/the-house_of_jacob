@@ -179,7 +179,8 @@ def register_social_features(app, get_db, login_required, save_upload, media_url
                 SELECT
                   (SELECT COUNT(*) FROM follows WHERE followed_id=?) AS followers,
                   (SELECT COUNT(*) FROM follows WHERE follower_id=?) AS following,
-                  (SELECT COUNT(*) FROM posts WHERE user_id=?) AS posts
+                  (SELECT COUNT(*) FROM posts WHERE user_id=?) AS posts,
+                  (SELECT COUNT(*) FROM reactions r JOIN posts p ON p.id=r.post_id WHERE p.user_id=? AND r.reaction='like') AS likes
             """, (person_id, person_id, person_id)).fetchone()
             follows = False
             if person_id != session["user_id"]:
