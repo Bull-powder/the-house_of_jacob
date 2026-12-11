@@ -893,3 +893,28 @@ html[data-theme="dark"] body.story-view-page .story-progress-track span.is-activ
  html[data-theme="dark"] body.social-dashboard .social-welcome{min-height:220px;padding:26px 20px}
  html[data-theme="dark"] body.social-dashboard .social-welcome h1{font-size:2.25rem}
 }
+
+
+/* Instagram-inspired House of Jacob refresh — presentation only */
+:root{--hoj-pink:#f04491;--hoj-cyan:#26c6da}
+body.social-dashboard{font-family:"Poppins",ui-sans-serif,system-ui,sans-serif;letter-spacing:0;background:var(--bg)}
+html[data-theme="dark"] body.social-dashboard{--bg:#101114;--panel:#171a20;--panel2:#20242c;--text:#f7f7fa;--muted:#aeb2bd;--gold:#f04491;--gold2:#26c6da;--line:#30333d;--shadow:0 14px 38px #0005;background:radial-gradient(ellipse at 12% 0%,#f0449112,transparent 34%),var(--bg)}
+html[data-theme="light"] body.social-dashboard{--bg:#f6f7fb;--panel:#fff;--panel2:#f1f3f8;--text:#20232c;--muted:#707684;--gold:#e73586;--gold2:#159bad;--line:#e5e7ee;--shadow:0 12px 30px #242b3a0d;background:radial-gradient(ellipse at 12% 0%,#f0449110,transparent 34%),var(--bg)}
+body.social-dashboard .social-panel,body.social-dashboard .social-post,body.social-dashboard .shortcut-card{border-radius:16px;box-shadow:var(--shadow)}
+body.social-dashboard .social-welcome{border-radius:18px;background:linear-gradient(115deg,#f044911b,#26c6da12),var(--panel);border:1px solid var(--line);box-shadow:none}
+body.social-dashboard .social-welcome h1,body.social-dashboard .social-section-heading h2,body.social-dashboard .messages-heading h1{font-family:"Poppins",sans-serif;letter-spacing:-.035em}
+body.social-dashboard .social-eyebrow,body.social-dashboard .social-brand b,body.social-dashboard .social-nav-link span{color:var(--gold)}
+body.social-dashboard .btn-primary,body.social-dashboard .upload-share-btn{background:linear-gradient(110deg,#f04491,#d93683);color:#fff;border:0}
+body.social-dashboard .story-ring{background:linear-gradient(135deg,#f04491,#26c6da);padding:3px}
+body.social-dashboard .social-post{border-top:2px solid color-mix(in srgb,var(--gold) 55%,var(--line))}
+body.social-dashboard .social-post-media{border-radius:4px}
+body.social-dashboard .social-search,body.social-dashboard .top-square{border-radius:12px}
+.social-mobile-nav{position:fixed!important;z-index:1000;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(620px,calc(100% - 28px));display:flex!important;justify-content:space-around;align-items:center;gap:4px;padding:9px 10px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(18px);box-shadow:0 12px 42px #0003}
+.social-mobile-nav a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 2px;border-radius:12px;color:var(--muted);font-size:10px;font-weight:600;text-decoration:none}
+.social-mobile-nav a span{font-size:20px;line-height:1.15;color:inherit}
+.social-mobile-nav a.is-current{color:var(--hoj-pink);background:color-mix(in srgb,var(--hoj-pink) 10%,transparent)}
+.social-mobile-nav .mobile-create{flex:0 0 44px;width:44px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--hoj-pink),#c72e83);color:#fff}
+.social-mobile-nav .mobile-create span{font-size:25px;color:#fff}
+body.social-dashboard{padding-bottom:100px}
+@media(max-width:760px){body.social-dashboard .social-app{padding-bottom:24px}body.social-dashboard .social-sidebar{display:none!important}body.social-dashboard .social-app{display:flex;flex-direction:column}body.social-dashboard .social-main,body.social-dashboard .social-rightbar{width:100%;max-height:none;position:static}body.social-dashboard .social-rightbar{margin-top:8px}body.social-dashboard .social-topbar{flex-wrap:wrap;padding:10px 12px}body.social-dashboard .social-search{order:3;flex-basis:100%;max-width:none}body.social-dashboard .social-top-actions{margin-left:auto}body.social-dashboard .social-top-actions .theme-toggle{font-size:0;min-width:38px}body.social-dashboard .social-top-actions .theme-toggle:after{content:"◐";font-size:18px}}
+@media(min-width:761px){body.social-dashboard{padding-bottom:96px}.social-mobile-nav{bottom:16px}}
